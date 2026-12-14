@@ -44,7 +44,6 @@ class TerminalActivity : AppCompatActivity() {
 
         val commands = row(
             "Rodar" to {
-                p.append("stdin", "\n$ ${command.text}\n")
                 p.send("run", command.text.toString())
             },
             "Salvar" to {
@@ -65,7 +64,6 @@ class TerminalActivity : AppCompatActivity() {
         val controls = row(
             "Enviar" to {
                 val line = input.text.toString() + "\n"
-                p.append("stdin", line)
                 p.send("stdin", line)
                 input.setText("")
             },
